@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Speed Sketching Game</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎨</text></svg>">
+</head>
+<body>
+  <main class="app">
+    <h1 class="app__title">Speed Sketching Game</h1>
+
+    <div class="controls" role="group" aria-label="Controls">
+      <button id="btnFlipRule" class="btn">Flip Rule</button>
+      <button id="btnFlipSubject" class="btn">Flip Subject</button>
+      <button id="btnReset" class="btn btn--secondary" title="Reset to blank cards">Reset</button>
+      <button id="btnToggleList" class="btn" title="Show or hide the lists">Hide List</button>
+      <button id="btnTeacherMode" class="btn btn--teacher" title="Toggle teacher mode">Teacher Mode</button>
+    </div>
+
+    <section class="cards">
+      <!-- Rule Card -->
+      <div class="card" id="ruleCard" aria-live="polite">
+        <div class="card__inner" id="ruleInner">
+          <div class="card__face card__face--back">
+            <div class="card__placeholder">Tap <strong>Flip Rule</strong> to draw a card 🎴</div>
+          </div>
+          <div class="card__face card__face--front">
+            <p class="rule-text" id="ruleText"></p>
+          </div>
+        </div>
+        <h2 class="card__title">Rule</h2>
+      </div>
+
+      <!-- Subject Card -->
+      <div class="card" id="subjectCard" aria-live="polite">
+        <div class="card__inner" id="subjectInner">
+          <div class="card__face card__face--back">
+            <div class="card__placeholder">Tap <strong>Flip Subject</strong> to draw a card 🎴</div>
+          </div>
+          <div class="card__face card__face--front">
+            <div class="subject">
+              <div class="subject__emoji" id="subjectEmoji" aria-hidden="true"></div>
+              <p class="subject__label" id="subjectLabel"></p>
+            </div>
+          </div>
+        </div>
+        <h2 class="card__title">Subject</h2>
+      </div>
+    </section>
+
+    <!-- Teacher Mode Panel (lists) -->
+    <section id="listsPanel" class="panel hidden" aria-label="Full card lists">
+      <h3 class="panel__title">Teacher Mode: Full Card Lists</h3>
+      <div class="panel__grid">
+        <div>
+          <h4>Rules</h4>
+          <ul id="rulesList" class="list"></ul>
+        </div>
+        <div>
+          <h4>Subjects</h4>
+          <ul id="subjectsList" class="list"></ul>
+        </div>
+      </div>
+      <p class="panel__tip">Tip: Use the Reset button to return both piles to a blank top card.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
